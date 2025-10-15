@@ -12,8 +12,10 @@ using System.Windows.Forms;
 
 namespace CreatingTextFile
 {
+
     public partial class FrmFileName : Form
     {
+        public static string SetFileName;
         public FrmFileName()
         {
             InitializeComponent();
@@ -26,7 +28,7 @@ namespace CreatingTextFile
             this.Close();
 
         }
-        private static string SetFileName;
+        
     }
 }
 
