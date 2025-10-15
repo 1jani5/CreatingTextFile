@@ -102,35 +102,56 @@ namespace CreatingTextFile
             string birthday = dtpBirthday.Text;
             string contactNo = txtContactNo.Text;
 
-            // Combine into a formatted string
-            string registrationInfo =
-                "STUDENT REGISTRATION DETAILS\n" +
-                "-----------------------------\n" +
-                $"Student No.: {studentNo}\n" +
-                $"Name: {lastName}, {firstName} {middleInitial}\n" +
-                $"Program: {program}\n" +
-                $"Gender: {gender}\n" +
-                $"Age: {age}\n" +
-                $"Birthday: {birthday}\n" +
-                $"Contact No.: {contactNo}\n" +
-                "-----------------------------\n";
+            // Optional: validate
+            if (string.IsNullOrWhiteSpace(studentNo) || string.IsNullOrWhiteSpace(lastName))
+            {
+                MessageBox.Show("Please fill in all required fields.", "Warning",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Make array of registration info
+            string[] registrationInfo =
+            {
+        "STUDENT REGISTRATION DETAILS",
+        "-----------------------------",
+        $"Student No.: {studentNo}",
+        $"Name: {lastName}, {firstName} {middleInitial}",
+        $"Program: {program}",
+        $"Gender: {gender}",
+        $"Age: {age}",
+        $"Birthday: {birthday}",
+        $"Contact No.: {contactNo}",
+        "-----------------------------",
+        "" // blank line
+    };
 
             try
             {
-                // 🔹 Get path to My Documents and use the same filename from FrmFileName
-                string docPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-                string filePath = Path.Combine(docPath, FrmFileName.SetFileName);
+                
+                string projectRoot = Directory.GetParent(Application.StartupPath).Parent.Parent.FullName;
+                string folderPath = Path.Combine(projectRoot, "Files");
 
-                // 🔹 Append data to file
+                
+
+
+                if (!Directory.Exists(folderPath))
+                    Directory.CreateDirectory(folderPath);
+
+             
+                string filePath = Path.Combine(folderPath, FrmFileName.SetFileName);
+
+                
                 using (StreamWriter writer = new StreamWriter(filePath, true))
                 {
-                    writer.WriteLine(registrationInfo);
+                    foreach (string line in registrationInfo)
+                    {
+                        writer.WriteLine(line);
+                    }
                 }
 
                 MessageBox.Show("Registration saved successfully to:\n" + filePath,
                     "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            
             }
             catch (Exception ex)
             {
@@ -144,4 +165,6 @@ namespace CreatingTextFile
     }
 
     }
+
+
 

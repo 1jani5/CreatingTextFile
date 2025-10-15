@@ -1,0 +1,22 @@
+STUDENT REGISTRATION DETAILS
+-----------------------------
+Student No.: 2000345525
+Name: Enriquez, John Arvin C
+Program: BS Computer Science
+Gender: Male
+Age: 21
+Birthday: Wednesday, October 15, 2025
+Contact No.: 09074252207
+-----------------------------
+
+STUDENT REGISTRATION DETAILS
+-----------------------------
+Student No.: 200346598
+Name: Enriquez, John Arvin  c
+Program: BS Information Technology
+Gender: Male
+Age: 25
+Birthday: Wednesday, October 15, 2025
+Contact No.: 09074252207
+-----------------------------
+

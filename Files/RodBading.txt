@@ -1,0 +1,11 @@
+STUDENT REGISTRATION DETAILS
+-----------------------------
+Student No.: 2004554545
+Name: Dulalia, Rod Eric t
+Program: BS Computer Science
+Gender: Male
+Age: 300
+Birthday: Wednesday, October 15, 2025
+Contact No.: 09070705
+-----------------------------
+
