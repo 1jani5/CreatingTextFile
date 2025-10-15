@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -91,7 +92,56 @@ namespace CreatingTextFile
 
         private void button1_Click(object sender, EventArgs e)
         {
+            string studentNo = txtStudentNo.Text;
+            string lastName = txtLastName.Text;
+            string firstName = txtFirstName.Text;
+            string middleInitial = txtMI.Text;
+            string program = cbProgram.Text;
+            string gender = cbGender.Text;
+            string age = txtAge.Text;
+            string birthday = dtpBirthday.Text;
+            string contactNo = txtContactNo.Text;
 
+            // Combine into a formatted string
+            string registrationInfo =
+                "STUDENT REGISTRATION DETAILS\n" +
+                "-----------------------------\n" +
+                $"Student No.: {studentNo}\n" +
+                $"Name: {lastName}, {firstName} {middleInitial}\n" +
+                $"Program: {program}\n" +
+                $"Gender: {gender}\n" +
+                $"Age: {age}\n" +
+                $"Birthday: {birthday}\n" +
+                $"Contact No.: {contactNo}\n" +
+                "-----------------------------\n";
+
+            try
+            {
+                // 🔹 Get path to My Documents and use the same filename from FrmFileName
+                string docPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                string filePath = Path.Combine(docPath, FrmFileName.SetFileName);
+
+                // 🔹 Append data to file
+                using (StreamWriter writer = new StreamWriter(filePath, true))
+                {
+                    writer.WriteLine(registrationInfo);
+                }
+
+                MessageBox.Show("Registration saved successfully to:\n" + filePath,
+                    "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error saving registration: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            this.Close();
         }
+
     }
-}
+
+    }
+
