@@ -20,6 +20,7 @@ namespace CreatingTextFile
 
         private void btnCreate_Click(object sender, EventArgs e)
         {
+            
             FrmFileName frmFileName = new FrmFileName();
             frmFileName.ShowDialog();
 
@@ -31,7 +32,16 @@ namespace CreatingTextFile
             {
                 outputFile.WriteLine(getInput);
                 Console.WriteLine(getInput);
+
+                MessageBox.Show("File Created Successfully in My Documents Folder" +
+                    "\n" + docPath + "\\" + FrmFileName.SetFileName);
             }
+           
+
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
 
         }
     }

@@ -24,8 +24,13 @@ namespace CreatingTextFile
         private void button1_Click(object sender, EventArgs e)
         {
             SetFileName = txtFileName.Text + ".txt";
-
             this.Close();
+
+
+            FrmRegistration frmRegistration = new FrmRegistration();
+            frmRegistration.ShowDialog();
+
+          
 
         }
         
